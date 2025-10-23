@@ -1,0 +1,40 @@
+[pure-ftpd]
+enabled = true
+backend = auto
+port = ftp
+filter = pure-ftpd
+action = nftables[name=pure-ftpd, port=ftp, protocol=tcp]
+logpath = /var/log/syslog
+maxretry = 2
+allowipv6 = true
+
+[dovecot]
+enabled = true
+backend = auto
+filter = dovecot
+action = nftables-multiport[name=dovecot-pop3imap, port="pop3,pop3s,imap,imaps", protocol=tcp]
+logpath = /var/log/mail.log
+maxretry = 2
+allowipv6 = true
+
+[postfix-sasl]
+enabled = true
+backend = auto
+port = smtp,submission,submissions
+filter = postfix
+action = nftables[name=postfix-sasl, port="25,587,465", protocol=tcp]
+logpath = /var/log/mail.log
+maxretry = 3
+allowipv6 = true
+findtime = 300
+bantime = 86400
+
+[recidive]
+backend = auto
+enabled = true
+filter = recidive
+logpath = /var/log/fail2ban.log
+bantime = -1
+findtime = 86400
+maxretry = 2
+action = nftables-allports[name=recidive]
